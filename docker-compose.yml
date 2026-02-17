@@ -1,0 +1,61 @@
+# ============================================
+# AI Plugins - Docker Compose
+# ============================================
+# Starts all microservices + API Gateway
+#
+# Usage:
+#   docker-compose up --build       (start all services)
+#   docker-compose up -d            (start in background)
+#   docker-compose down             (stop all services)
+#   docker-compose logs -f          (view logs)
+# ============================================
+
+version: "3.8"
+
+services:
+  # ── API Gateway (Port 5000) ──
+  gateway:
+    build: ./gateway
+    ports:
+      - "5000:5000"
+    environment:
+      - GATEWAY_PORT=5000
+      - RECOMMENDATION_SERVICE_URL=http://ai-recommendation:5001
+      - FORECAST_SERVICE_URL=http://demand-forecast:5002
+      - GRAPH_SERVICE_URL=http://forecast-graph:5003
+    depends_on:
+      - ai-recommendation
+      - demand-forecast
+      - forecast-graph
+    restart: unless-stopped
+
+  # ── AI Recommendation Service (Port 5001) ──
+  ai-recommendation:
+    build: ./services/ai_recommendation
+    ports:
+      - "5001:5001"
+    env_file:
+      - .env
+    restart: unless-stopped
+
+  # ── Demand Forecast Service (Port 5002) ──
+  demand-forecast:
+    build: ./services/demand_forecast
+    ports:
+      - "5002:5002"
+    env_file:
+      - .env
+    environment:
+      - PORT=5002
+    restart: unless-stopped
+
+  # ── Forecast Graph Service (Port 5003) ──
+  forecast-graph:
+    build: ./services/forecast_graph
+    ports:
+      - "5003:5003"
+    env_file:
+      - .env
+    environment:
+      - PORT=5003
+    restart: unless-stopped

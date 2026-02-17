@@ -1,0 +1,231 @@
+{
+  "immediate_actions": [
+    {
+      "action": "Transfer PN-88231-B from Houston IAH to Dallas DFW",
+      "reason": "Alias part PN-88231-B is the same physical part and closest available unit to resolve AOG situation.",
+      "urgency": "Critical",
+      "estimated_time": "1-2 hours",
+      "estimated_cost": "$500 (logistics cost for expedited transfer)",
+      "estimated_distance": "239 miles",
+      "sla_impact": "Resolution within SLA",
+      "specific_locations": [
+        "Houston IAH",
+        "Dallas DFW"
+      ]
+    },
+    {
+      "action": "Prepare PN-88231-A from Seattle Warehouse as backup",
+      "reason": "Alias part PN-88231-A is available in excess stock and can be shipped if PN-88231-B transfer fails.",
+      "urgency": "High",
+      "estimated_time": "4-6 hours (expedited air freight)",
+      "estimated_cost": "$1,200 (logistics and handling fees)",
+      "estimated_distance": "2,000 miles",
+      "sla_impact": "Potential SLA breach if primary action fails",
+      "specific_locations": [
+        "Seattle Warehouse",
+        "Dallas DFW"
+      ]
+    }
+  ],
+  "primary_recommendation": {
+    "option": "Use alias part PN-88231-B from Houston IAH",
+    "source": "Houston IAH",
+    "part_type": "alias",
+    "part_no_used": "PN-88231-B",
+    "estimated_distance": "239 miles",
+    "estimated_time_to_resolution": "1-2 hours",
+    "cost_breakdown": {
+      "part_cost": "$0 (already owned by Partner Airline)",
+      "logistics_cost": "$500",
+      "handling_fees": "$50",
+      "insurance": "$20",
+      "installation_labor": "$200",
+      "other_costs": "$0",
+      "total_cost": "$770"
+    },
+    "estimated_downtime_cost": "$25,000 (per hour AOG impact)",
+    "total_financial_impact": "$26,540",
+    "sla_feasible": "Yes",
+    "justification": "Alias part PN-88231-B is the same physical part as PN-88231, located closest to Dallas DFW, ensuring resolution within SLA.",
+    "key_advantages": [
+      "Same physical part, no certification required",
+      "Closest location to Dallas DFW",
+      "Lower logistics cost compared to other options"
+    ],
+    "next_steps": [
+      {
+        "step": "Coordinate expedited ground shipment from Houston IAH to Dallas DFW",
+        "estimated_duration": "1-2 hours",
+        "estimated_cost": "$500"
+      },
+      {
+        "step": "Notify maintenance team at Dallas DFW for immediate installation upon arrival",
+        "estimated_duration": "30 minutes",
+        "estimated_cost": "$200"
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "rank": 2,
+      "option": "Use alias part PN-88231-A from Seattle Warehouse",
+      "part_type": "alias",
+      "part_no_used": "PN-88231-A",
+      "source": "Seattle Warehouse",
+      "estimated_distance": "2,000 miles",
+      "estimated_time_to_resolution": "4-6 hours",
+      "cost_breakdown": {
+        "part_cost": "$0 (OEM Pool excess stock)",
+        "logistics_cost": "$1,200",
+        "handling_fees": "$100",
+        "insurance": "$50",
+        "installation_labor": "$200",
+        "other_costs": "$0",
+        "total_cost": "$1,550"
+      },
+      "estimated_downtime_cost": "$75,000 (3 hours AOG impact)",
+      "total_financial_impact": "$76,550",
+      "cost_comparison_to_primary": "Higher by $780",
+      "distance_comparison_to_primary": "Farther by 1,761 miles",
+      "time_comparison_to_primary": "Slower by 3-5 hours",
+      "comparison_to_primary": "Less cost-effective and slower resolution compared to PN-88231-B",
+      "pros": [
+        "Same physical part, no certification required",
+        "Available in excess stock"
+      ],
+      "cons": [
+        "Longer distance and higher logistics cost",
+        "Risk of SLA breach due to longer transit time"
+      ],
+      "when_to_use": "If PN-88231-B transfer fails or is delayed"
+    },
+    {
+      "rank": 3,
+      "option": "Use alternative part PN-88232 from Chicago ORD",
+      "part_type": "alternative",
+      "part_no_used": "PN-88232",
+      "source": "Chicago ORD",
+      "estimated_distance": "925 miles",
+      "estimated_time_to_resolution": "3-5 hours",
+      "cost_breakdown": {
+        "part_cost": "$15,000",
+        "logistics_cost": "$800",
+        "handling_fees": "$100",
+        "insurance": "$50",
+        "installation_labor": "$200",
+        "other_costs": "$0",
+        "total_cost": "$16,150"
+      },
+      "estimated_downtime_cost": "$50,000 (2 hours AOG impact)",
+      "total_financial_impact": "$66,150",
+      "cost_comparison_to_primary": "Higher by $15,380",
+      "distance_comparison_to_primary": "Farther by 686 miles",
+      "time_comparison_to_primary": "Slower by 2-4 hours",
+      "comparison_to_primary": "Higher cost and slower resolution compared to PN-88231-B",
+      "pros": [
+        "Compatible alternative part available in high stock",
+        "OEM-certified replacement"
+      ],
+      "cons": [
+        "Higher part cost",
+        "Certification requirements may delay installation"
+      ],
+      "when_to_use": "If alias parts PN-88231-B and PN-88231-A are unavailable"
+    }
+  ],
+  "physical_search_locations": [
+    {
+      "location": "Dallas DFW facility",
+      "likelihood": "High",
+      "estimated_search_time": "30 minutes",
+      "estimated_search_cost": "$100",
+      "estimated_distance_within_facility": "500 meters",
+      "reason": "Part may be misplaced within the facility due to inventory error",
+      "priority": 1
+    },
+    {
+      "location": "Houston IAH facility",
+      "likelihood": "Medium",
+      "estimated_search_time": "45 minutes",
+      "estimated_search_cost": "$150",
+      "estimated_distance_within_facility": "1 km",
+      "reason": "PN-88231-B is confirmed to be at Houston IAH; verify exact location within warehouse",
+      "priority": 2
+    }
+  ],
+  "feasibility_analysis": {
+    "sla_compliance_assessment": "Using PN-88231-B ensures SLA compliance with resolution within 2 hours.",
+    "cost_benefit_analysis": "PN-88231-B offers the lowest financial impact and fastest resolution compared to other options.",
+    "break_even_analysis": "Logistics cost for PN-88231-B transfer ($500) is significantly lower than downtime cost ($25,000/hour).",
+    "distance_comparison": "Houston IAH is 239 miles away, closer than Seattle Warehouse (2,000 miles) and Chicago ORD (925 miles).",
+    "time_comparison": "PN-88231-B transfer time (1-2 hours) is faster than other options.",
+    "distance_time_cost_relationship": "PN-88231-B offers optimal balance of distance, time, and cost.",
+    "roi_analysis": "Immediate resolution with PN-88231-B minimizes downtime costs and operational disruptions.",
+    "criticality_factors": [
+      "AOG impact",
+      "SLA compliance",
+      "Forecast demand for Radar Altimeter"
+    ],
+    "risk_comparison": {
+      "primary_option_risk": "Low risk due to proximity and compatibility",
+      "alternative_risks": "Higher risk due to longer transit times and certification requirements",
+      "financial_risk_factors": [
+        "Higher part and logistics costs for alternatives"
+      ],
+      "time_risk_factors": [
+        "Potential SLA breach with alternatives"
+      ],
+      "distance_risk_factors": [
+        "Longer distances for Seattle and Chicago options"
+      ]
+    }
+  },
+  "network_insights": {
+    "inventory_imbalance_detected": "Radar Altimeter stock is concentrated in Seattle and Chicago, with no units at Dallas DFW.",
+    "carrying_cost_analysis": "Excess stock at Seattle Warehouse incurs unnecessary carrying costs.",
+    "opportunity_cost": "AOG downtime costs exceed $25,000/hour, highlighting need for optimized inventory placement.",
+    "recommended_rebalancing": "Redistribute excess stock from Seattle Warehouse to Dallas DFW and Houston IAH.",
+    "estimated_rebalancing_cost": "$3,000 (logistics for redistribution)",
+    "estimated_annual_savings": "$50,000 (reduced AOG impact and carrying costs)",
+    "preventive_measures": [
+      "Implement real-time inventory tracking",
+      "Conduct regular audits to prevent misplacement"
+    ],
+    "root_cause_hypothesis": "Misplacement of PN-88231-B at Houston IAH and lack of proactive inventory redistribution.",
+    "long_term_time_savings": "Reduced transfer times for critical parts during AOG situations.",
+    "long_term_distance_optimization": "Minimized distance between critical parts and high-demand locations.",
+    "long_term_financial_impact": "Lower downtime costs and improved operational efficiency."
+  },
+  "risk_mitigation": {
+    "primary_risks": [
+      "Potential delay in transfer from Houston IAH"
+    ],
+    "financial_risks": [
+      "Higher logistics costs for alternative options"
+    ],
+    "potential_cost_overruns": [
+      "Expedited shipping fees"
+    ],
+    "potential_time_delays": [
+      "Transit delays from Seattle or Chicago"
+    ],
+    "distance-related-risks": [
+      "Longer distances for alternative parts"
+    ],
+    "backup_plan": "Use PN-88231-A from Seattle Warehouse if PN-88231-B transfer fails.",
+    "backup_estimated_time": "4-6 hours",
+    "backup_estimated_cost": "$1,550",
+    "backup_estimated_distance": "2,000 miles",
+    "backup_total_financial_impact": "$76,550",
+    "escalation_triggers": [
+      "Delay in PN-88231-B transfer beyond 2 hours"
+    ],
+    "critical_considerations": [
+      "Ensure expedited logistics for PN-88231-B",
+      "Monitor SLA compliance closely"
+    ]
+  },
+  "anomaly_id": "ANO-2401",
+  "generated_at": "2026-01-20T09:46:54.692406",
+  "processing_time_seconds": 34.784637
+}

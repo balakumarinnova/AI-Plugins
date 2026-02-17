@@ -1,0 +1,39 @@
+COLUMNS FETCHED FROM MASTER DATA DURING PREDICTION
+===================================================
+
+When user provides: part_number (+ optional serial_number)
+
+System fetches ALL rows for that part, selects LATEST row, and uses:
+
+1. Part Number (OEM)
+2. Serial Number
+3. Description
+4. ATA Chapter
+5. RUL
+6. Health Index
+7. Failure Probability
+8. Anomaly Score
+9. Cycles Remaining
+10. MTBF Hours
+11. Data Quality Score
+12. Quantity
+13. Stock Status
+14. Reorder Point
+15. Reorder Quantity
+16. Min Stock
+17. Max Stock
+18. Last Update (Timestamp)
+19. Last Overhaul Date
+20. Next Maintenance Due
+21. Part Criticality
+22. Maintenance Type (A/C/AOG)
+23. Severity Badge
+24. Site
+25. Cost (USD)
+26. Expected Consumption
+27. Stock Status
+28. Ownership Type
+29. Maintenance Type
+30. Condition
+
+Total: 30 columns from the latest row

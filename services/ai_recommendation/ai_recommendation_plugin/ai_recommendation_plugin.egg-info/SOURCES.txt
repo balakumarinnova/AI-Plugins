@@ -1,0 +1,15 @@
+README.md
+setup.py
+ai_recommendation_plugin.egg-info/PKG-INFO
+ai_recommendation_plugin.egg-info/SOURCES.txt
+ai_recommendation_plugin.egg-info/dependency_links.txt
+ai_recommendation_plugin.egg-info/requires.txt
+ai_recommendation_plugin.egg-info/top_level.txt
+services/__init__.py
+services/data_service.py
+services/llm_service.py
+services/recommendation_engine.py
+utils/__init__.py
+utils/cost_estimator.py
+utils/distance_calculator.py
+utils/prompt_builder.py

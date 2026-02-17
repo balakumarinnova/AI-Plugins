@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forecast Visualization Plugin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="ai-badge">AI Insight</span>
+                    Parts Demand Prediction
+                </h1>
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Records</span>
+                        <span class="stat-value" id="totalRecords">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Unique Parts</span>
+                        <span class="stat-value" id="uniqueParts">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Date Range</span>
+                        <span class="stat-value" id="dateRange">-</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Controls -->
+        <div class="controls-panel">
+            <div class="control-group">
+                <label for="partSelect">Part Number</label>
+                <select id="partSelect" class="control-input">
+                    <option value="">All Parts</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label for="startDate">Start Date</label>
+                <input type="date" id="startDate" class="control-input">
+            </div>
+            
+            <div class="control-group">
+                <label for="endDate">End Date</label>
+                <input type="date" id="endDate" class="control-input">
+            </div>
+            
+            <button id="updateBtn" class="btn-primary">
+                <span class="btn-icon">📊</span>
+                Update Chart
+            </button>
+            
+            <button id="resetBtn" class="btn-secondary">
+                <span class="btn-icon">🔄</span>
+                Reset
+            </button>
+        </div>
+
+        <!-- Chart Container -->
+        <div class="chart-container">
+            <div id="chartLoading" class="loading-spinner">
+                <div class="spinner"></div>
+                <p>Loading forecast data...</p>
+            </div>
+            <div id="chartContent"></div>
+        </div>
+
+        <!-- Legend Info -->
+        <div class="legend-info">
+            <div class="legend-item">
+                <span class="legend-dot" style="background: #6366f1;"></span>
+                <span>Actual Consumption</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-dot" style="background: #3b82f6;"></span>
+                <span>7-Day Forecast</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-dot" style="background: #8b5cf6;"></span>
+                <span>30-Day Forecast</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-dot" style="background: #10b981;"></span>
+                <span>Upper Bound</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-dot" style="background: #ef4444;"></span>
+                <span>Lower Bound</span>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Forecast Visualization Plugin v1.0 | Python + Flask + Plotly</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

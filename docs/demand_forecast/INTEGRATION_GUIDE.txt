@@ -1,0 +1,199 @@
+# Demand Forecast Plugin - Backend Integration Guide
+
+## 1. Overview
+This module predicts demand dates and quantities for airline parts using a Hybrid ML+Physics approach (XGBoost + RUL Degradation). It is designed to be integrated as a Python library into your existing backend (Flask/Django/FastAPI).
+
+## 2. Input JSON Format
+The plugin accepts a JSON object with the following structure.
+
+### Scenario A: Generic Inventory Forecast (Default)
+**Use Case:** "When do we need to buy more of this part?" (Based on consumption rate & stock levels)
+```json
+{
+  "part_number": "PN-12345",          // [REQUIRED] String: The OEM Part Number
+  "include_ai_explanation": true     // [OPTIONAL] Boolean: Default is true. Set false for faster response (<50ms).
+}
+```
+
+### Scenario B: Specific Asset Failure Prediction
+**Use Case:** "When will THIS specific unit fail?" (Based on Physics/RUL)
+```json
+{
+  "part_number": "PN-12345",          // [REQUIRED] String
+  "serial_number": "SN-998877",       // [OPTIONAL] String: If provided, runs Mode 2 (Asset RUL Logic)
+  "include_ai_explanation": true
+}
+```
+
+## 3. Output JSON Format
+The plugin returns a structured JSON response.
+
+```json
+{
+  "status": "success",                 // or "error"
+  "part_information": {
+    "part_number": "PN-12345",
+    "description": "Part Description...",
+    "criticality": "Critical"
+  },
+  "forecast_prediction": {
+    "predicted_date": "2026-03-15",    // YYYY-MM-DD
+    "days_until_demand": 45,           // Integer days from now
+    "demand_quantity": 5,              // Estimated quantity needed
+    "confidence_score": 85.5,          // 0-100 float
+    "confidence_level": "HIGH"         // HIGH, MEDIUM, LOW
+  },
+  "ai_explanation": {                  // Only if include_ai_explanation=true
+    "executive_summary": "...",
+    "detailed_analysis": "...",
+    "action_plan": "...",
+    "risk_assessment": "..."
+  }
+}
+```
+
+## 4. Integration Steps
+
+### Step 1: File Placement
+Copy the following files to your backend service directory (e.g., `services/forecast_plugin/`):
+```text
+forecast_plugin/
+├── plugin.py                     <-- Main Entry Point (Python API)
+├── plugin_cli.py                 <-- CLI Entry Point (Command Line)
+├── app.py                        <-- Microservice Entry Point (Flask)
+├── forecaster.py                 <-- Logic Engine
+├── data_processor.py             <-- Feature Engineering
+├── ai_explainer.py               <-- AI Integration
+├── models/                       <-- Use trained models folder
+│   ├── xgboost_model.pkl
+│   └── ...
+└── data/                         <-- Historical Data (Or connect DB)
+```
+
+### Step 2: Python Integration
+Import and use the `DemandForecastPlugin` class directly in your Python code.
+
+```python
+from services.forecast_plugin.plugin import DemandForecastPlugin
+
+# Initialize once (loads models into memory)
+# Point 'models_dir' to your models folder
+forecaster = DemandForecastPlugin(
+    models_dir='./services/forecast_plugin/models/',
+    data_path='./services/forecast_plugin/data/raw/master_data_dummy.csv' 
+)
+
+def get_forecast_api(request_data):
+    # 1. Input is the dict from request.json
+    result = forecaster.process(request_data)
+    
+    # 2. Return result dict directly
+    return result
+```
+
+### Step 3: Dependencies
+Ensure your environment has the required packages:
+```bash
+pip install pandas numpy scikit-learn xgboost openai python-dotenv
+```
+
+### Step 4: Environment Variables
+Create a `.env` file or set system environment variables for AI features:
+```text
+AZURE_OPENAI_ENDPOINT="https://your-endpoint.openai.azure.com/"
+AZURE_OPENAI_API_KEY="your-key"
+AZURE_OPENAI_DEPLOYMENT="gpt-4o"
+```
+
+## 5. .NET Integration Patterns
+
+Since this is a Python-based ML application, we recommend the **Microservice Pattern** for integration with .NET systems.
+
+### Option A: Usage as a Microservice (Recommended)
+
+Run the included `app.py` as a standalone service (using Flask/Gunicorn). Your .NET application will communicate via REST API.
+
+**1. Start the Service:**
+```bash
+# In the Python environment
+pip install flask
+python app.py
+# Running on http://localhost:5000
+```
+
+**2. C# .NET Integration Code:**
+```csharp
+using System.Text;
+using System.Text.Json;
+
+public class ForecastService
+{
+    private readonly HttpClient _httpClient;
+    private const string PREDICT_URL = "http://localhost:5000/predict";
+
+    public ForecastService(HttpClient httpClient)
+    {
+        _httpClient = httpClient;
+    }
+
+    public async Task<string> GetForecastAsync(string partNumber, string serialNumber = null)
+    {
+        // 1. Create Input Payload
+        var payload = new 
+        { 
+            part_number = partNumber,
+            serial_number = serialNumber,
+            include_ai_explanation = true 
+        };
+
+        var json = JsonSerializer.Serialize(payload);
+        var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+        // 2. Call Python Service
+        var response = await _httpClient.PostAsync(PREDICT_URL, content);
+        
+        if (response.IsSuccessStatusCode)
+        {
+            var result = await response.Content.ReadAsStringAsync();
+            return result; // Returns the JSON output
+        }
+        else 
+        {
+            throw new Exception($"Forecast Service Failed: {response.StatusCode}");
+        }
+    }
+}
+```
+
+### Option B: Process Interop (No Service)
+
+Execute the python script directly as a sub-process. Useful for batch jobs where a persistent service isn't needed.
+
+**1. C# Code:**
+```csharp
+using System.Diagnostics;
+
+public string RunPythonForecast(string partNumber)
+{
+    // Need a small wrapper script 'cli.py' that takes args and prints JSON to stdout
+    // Or format the input as a string argument
+    
+    var inputJson = $"{{\"part_number\": \"{partNumber}\"}}";
+    
+    var psi = new ProcessStartInfo
+    {
+        FileName = "python",
+        Arguments = $"plugin_cli.py --input '{inputJson}'", // Explicitly use the CLI wrapper
+        RedirectStandardOutput = true,
+        UseShellExecute = false,
+        CreateNoWindow = true
+    };
+
+    using var process = Process.Start(psi);
+    string result = process.StandardOutput.ReadToEnd();
+    process.WaitForExit();
+    
+    return result;
+}
+```
+*Note: Ensure `plugin_cli.py` is in the working directory of the process.*

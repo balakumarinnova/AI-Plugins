@@ -1,0 +1,27 @@
+# AI Recommendation Plugin - Python Dependencies
+# ================================================
+# Install with: pip install -r requirements.txt
+
+# Core Dependencies
+flask>=2.3.0
+openai>=1.0.0
+google-generativeai>=0.3.0
+python-dotenv>=1.0.0
+
+# Installation Instructions:
+# 1. Create a virtual environment (recommended):
+#    python -m venv venv
+#    venv\Scripts\activate  (Windows)
+#    source venv/bin/activate  (Linux/Mac)
+#
+# 2. Install dependencies:
+#    pip install -r requirements.txt
+#
+# 3. Configure environment variables in .env file:
+#    LLM_PROVIDER=azure_openai
+#    LLM_API_KEY=your-api-key
+#    LLM_ENDPOINT=your-endpoint
+#    LLM_MODEL=gpt-4
+#
+# 4. Test the plugin:
+#    python test_new_plugin.py

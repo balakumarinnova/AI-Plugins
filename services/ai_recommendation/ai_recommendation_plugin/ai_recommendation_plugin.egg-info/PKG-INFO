@@ -1,0 +1,348 @@
+Metadata-Version: 2.4
+Name: ai_recommendation_plugin
+Version: 1.0.0
+Summary: AI-powered anomaly recommendation plugin for airline inventory management
+Author: AI Recommendation Team
+Classifier: Development Status :: 4 - Beta
+Classifier: Intended Audience :: Developers
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.8
+Classifier: Programming Language :: Python :: 3.9
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Requires-Python: >=3.8
+Description-Content-Type: text/markdown
+Requires-Dist: flask>=2.3.0
+Requires-Dist: openai>=1.0.0
+Requires-Dist: google-generativeai>=0.3.0
+Requires-Dist: python-dotenv>=1.0.0
+Dynamic: author
+Dynamic: classifier
+Dynamic: description
+Dynamic: description-content-type
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary
+
+# AI Recommendation Plugin
+
+A standalone backend plugin for AI-powered anomaly recommendations in airline inventory management systems.
+
+## Features
+
+- 🤖 **AI-Powered Recommendations**: Uses LLM (Azure OpenAI or Google Gemini) to analyze inventory anomalies
+- 📊 **Comprehensive Analysis**: Provides immediate actions, primary recommendations, alternatives, and risk assessments
+- 💰 **Cost Intelligence**: Estimates logistics, handling, downtime, and total financial impact
+- 📍 **Location Intelligence**: Calculates distances and finds nearest available parts
+- ⚡ **Fast Integration**: Multiple integration options (Python API, REST API, Flask Blueprint)
+- 🔄 **Caching**: Built-in caching to reduce API calls and improve performance
+- 🧪 **Mock Mode**: Test without LLM API for development
+
+## Installation
+
+```bash
+pip install -r requirements.txt
+```
+
+## Quick Start
+
+### 1. Python API (Direct Integration)
+
+```python
+from ai_recommendation_plugin import RecommendationEngine, Config
+from ai_recommendation_plugin.services.data_service import MockDataService
+from ai_recommendation_plugin.services.llm_service import MockLLMService
+
+# Create configuration
+config = Config.from_env()  # Or Config.from_dict() or Config.from_json_file()
+
+# Create engine with mock services for testing
+data_service = MockDataService()
+llm_service = MockLLMService(config)
+engine = RecommendationEngine(config, data_service, llm_service)
+
+# Get recommendations
+recommendations = engine.get_recommendations("ANO-2401")
+print(recommendations)
+```
+
+### 2. REST API (Microservices)
+
+```python
+from flask import Flask
+from ai_recommendation_plugin import create_blueprint, Config
+
+app = Flask(__name__)
+
+# Configure
+config = Config.from_env()
+
+# Register blueprint
+blueprint = create_blueprint(config)
+app.register_blueprint(blueprint, url_prefix='/ai-recommendations')
+
+if __name__ == '__main__':
+    app.run(debug=True)
+```
+
+Then access via HTTP:
+```bash
+curl http://localhost:5000/ai-recommendations/anomaly/ANO-2401/recommendations
+```
+
+### 3. Flask Blueprint (Existing Flask App)
+
+```python
+from ai_recommendation_plugin import create_blueprint, Config
+
+# In your Flask app
+config = Config.from_env()
+app.register_blueprint(create_blueprint(config), url_prefix='/ai-recommendations')
+```
+
+## Configuration
+
+### Environment Variables
+
+```bash
+# LLM Configuration
+LLM_PROVIDER=azure_openai  # or "gemini"
+LLM_API_KEY=your-api-key
+LLM_ENDPOINT=your-endpoint
+LLM_MODEL=gpt-4
+LLM_TEMPERATURE=0.3
+
+# Database Configuration
+DATABASE_URL=your-database-connection-string
+
+# Cost Estimation (Optional - defaults provided)
+AIR_FREIGHT_PER_KM=2.5
+GROUND_TRANSPORT_PER_KM=0.5
+HANDLING_FEE_BASE=350.0
+INSURANCE_RATE=0.005
+AOG_DOWNTIME_COST_PER_HOUR=10000.0
+LABOR_COST_PER_HOUR=150.0
+
+# Caching
+CACHE_TTL=86400
+ENABLE_CACHING=true
+```
+
+### Configuration File (JSON)
+
+```json
+{
+  "llm": {
+    "provider": "azure_openai",
+    "api_key": "your-api-key",
+    "endpoint": "your-endpoint",
+    "model": "gpt-4",
+    "temperature": 0.3
+  },
+  "database": {
+    "connection_string": "your-db-connection"
+  },
+  "cost_estimation": {
+    "air_freight_per_km": 2.5,
+    "ground_transport_per_km": 0.5,
+    "handling_fee_base": 350.0
+  }
+}
+```
+
+Load with:
+```python
+config = Config.from_json_file('config.json')
+```
+
+### Programmatic Configuration
+
+```python
+from ai_recommendation_plugin import Config
+from ai_recommendation_plugin.config import LLMConfig, CostEstimationConfig
+
+config = Config(
+    llm=LLMConfig(
+        provider="azure_openai",
+        api_key="your-key",
+        endpoint="your-endpoint",
+        model="gpt-4"
+    ),
+    cost_estimation=CostEstimationConfig(
+        air_freight_per_km=2.5,
+        aog_downtime_cost_per_hour=10000.0
+    )
+)
+```
+
+## Implementing Data Service
+
+The plugin includes a template `DataService` class that you need to implement based on your database:
+
+```python
+from ai_recommendation_plugin.services.data_service import DataService
+from ai_recommendation_plugin.models import Anomaly, MissingAtAirline, ExcessAtOEMPool
+
+class MyDataService(DataService):
+    def __init__(self, db_session):
+        super().__init__(db_session)
+        self.db = db_session
+    
+    def get_anomaly_by_id(self, anomaly_id: str):
+        # Implement your database query
+        result = self.db.query(AnomalyTable).filter_by(anomaly_id=anomaly_id).first()
+        if result:
+            return Anomaly(
+                anomaly_id=result.anomaly_id,
+                type=result.type,
+                severity=result.severity,
+                part_no=result.part_no,
+                issue_description=result.issue_description,
+                location=result.location,
+                sla_remaining=result.sla_remaining,
+                ai_confidence=result.ai_confidence,
+                variance=result.variance
+            )
+        return None
+    
+    # Implement other methods similarly...
+```
+
+Then use it:
+```python
+data_service = MyDataService(db_session)
+engine = RecommendationEngine(config, data_service=data_service)
+```
+
+## API Endpoints
+
+### Get Recommendations
+```
+GET /ai-recommendations/anomaly/<anomaly_id>/recommendations
+```
+
+Query Parameters:
+- `use_cache` (optional): `true` or `false` (default: `true`)
+
+Response:
+```json
+{
+  "anomaly_id": "ANO-2401",
+  "generated_at": "2026-01-13T10:30:00",
+  "immediate_actions": [...],
+  "primary_recommendation": {...},
+  "alternatives": [...],
+  "physical_search_locations": [...],
+  "feasibility_analysis": {...},
+  "network_insights": {...},
+  "risk_mitigation": {...}
+}
+```
+
+### Clear Cache
+```
+POST /ai-recommendations/cache/clear
+```
+
+Request Body (optional):
+```json
+{
+  "anomaly_id": "ANO-2401"
+}
+```
+
+### Cache Statistics
+```
+GET /ai-recommendations/cache/stats
+```
+
+### Health Check
+```
+GET /ai-recommendations/health
+```
+
+### Get Configuration
+```
+GET /ai-recommendations/config
+```
+
+## Testing with Mock Services
+
+For testing without database or LLM API:
+
+```python
+from ai_recommendation_plugin import RecommendationEngine, Config
+from ai_recommendation_plugin.services.data_service import MockDataService
+from ai_recommendation_plugin.services.llm_service import MockLLMService
+
+config = Config()
+data_service = MockDataService()
+llm_service = MockLLMService(config)
+
+engine = RecommendationEngine(config, data_service, llm_service)
+recommendations = engine.get_recommendations("ANO-2401")
+```
+
+## Architecture
+
+```
+ai_recommendation_plugin/
+├── __init__.py                 # Plugin exports
+├── config.py                   # Configuration management
+├── models.py                   # Data models
+├── routes.py                   # Flask API routes
+├── services/
+│   ├── data_service.py        # Database queries
+│   ├── llm_service.py         # LLM integration
+│   └── recommendation_engine.py # Main orchestrator
+└── utils/
+    ├── distance_calculator.py # Distance calculations
+    ├── cost_estimator.py      # Cost estimation
+    └── prompt_builder.py      # Prompt templates
+```
+
+## Extending the Plugin
+
+### Add Custom Airport Locations
+
+```python
+config = Config()
+config.distance.airport_coordinates["LAX"] = (33.9416, -118.4085)
+```
+
+### Customize Cost Parameters
+
+```python
+config.cost_estimation.air_freight_per_km = 3.0
+config.cost_estimation.aog_downtime_cost_per_hour = 15000.0
+```
+
+### Add Post-Processing
+
+Override `_post_process_recommendations` in `RecommendationEngine`:
+
+```python
+class CustomRecommendationEngine(RecommendationEngine):
+    def _post_process_recommendations(self, recommendations, context):
+        # Add custom logic
+        recommendations['custom_field'] = 'custom_value'
+        return recommendations
+```
+
+## Requirements
+
+- Python 3.8+
+- Flask (for REST API)
+- openai (for Azure OpenAI)
+- google-generativeai (for Gemini)
+- SQLAlchemy (optional, for database)
+
+See `requirements.txt` for full list.
+
+## License
+
+MIT License
+
+## Support
+
+For issues or questions, please contact the development team.

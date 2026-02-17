@@ -1,0 +1,40 @@
+{
+  "status": "success",
+  "part_information": {
+    "part_number": "AN-559-5557",
+    "description": "Inertial Reference Unit - Pneumatic",
+    "ata_chapter": "34",
+    "criticality": "Essential"
+  },
+  "forecast_prediction": {
+    "predicted_date": "2026-03-14",
+    "days_until_demand": 29,
+    "date_range": {
+      "start": "2026-03-12",
+      "end": "2026-03-16"
+    },
+    "demand_quantity": 5,
+    "confidence_score": 77.4,
+    "confidence_level": "MEDIUM"
+  },
+  "current_status": {
+    "rul_hours": 5842.0,
+    "rul_percentage": 77.0,
+    "health_index": 81.0,
+    "failure_probability": 2.26,
+    "stock_available": 5,
+    "stock_status": "OEM Available"
+  },
+  "metadata": {
+    "forecast_date": "2026-02-13 11:44:15",
+    "model_used": "XGBOOST (Hybrid)",
+    "data_points": 1248,
+    "processing_time_ms": 7184
+  },
+  "ai_explanation": {
+    "executive_summary": "The forecast predicts a demand for 5 Inertial Reference Units (AN-559-5557) between March 12 and March 16, 2026, due to potential usage or replacement needs. With current stock at 5 units and a medium confidence score (77.4%), proactive planning is necessary to avoid shortages and operational delays for this essential ATA Chapter 34 part.",
+    "detailed_analysis": "This forecast anticipates demand driven by the Remaining Useful Life (RUL) of the current inventory and operational usage patterns. The part's health index of 81/100 and low failure probability (2.26%) suggest the fleet's current units are performing well but nearing expected replacement thresholds. Maintenance cycles, combined with operational wear and scheduled checks, likely contribute to this prediction. The medium confidence score reflects variability in actual usage rates, but the prediction aligns with preventative maintenance strategies to ensure uninterrupted operations.",
+    "action_plan": "- **Within 7 days (By February 20, 2026):**\n  - Confirm lead times with the OEM for AN-559-5557 and assess availability of additional units.\n  - Review historical consumption data and fleet schedules to validate demand forecast accuracy.  \n- **Within 14 days (By February 27, 2026):**\n  - Place an order for at least 2 additional units to establish buffer stock beyond current inventory of 5 units.  \n  - Consider increasing safety stock levels to account for unforeseen increases in part usage or delayed shipments.  \n- **Monitor Weekly (Ongoing):**\n  - Track fleet utilization and health metrics for installed units to ensure no sudden degradation.  \n  - Monitor OEM supply chain for disruptions and reconfirm delivery timelines.  \n- **By March 10, 2026:**\n  - Ensure new units are received, inspected, and ready for deployment to meet the forecasted demand window (March 12-16).",
+    "risk_assessment": "Ignoring this forecast risks operational delays and flight cancellations if demand exceeds stock availability during the predicted period. Additionally, relying solely on current inventory without replenishment increases exposure to supply chain disruptions or expedited shipping costs. Failure to act could compromise compliance with essential maintenance requirements, directly impacting safety and reliability."
+  }
+}

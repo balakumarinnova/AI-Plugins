@@ -1,0 +1,246 @@
+Analyze this inventory anomaly and provide actionable recommendations.
+
+# ANOMALY OVERVIEW
+- ID: ANO-2401
+- Part: PN-88231
+- Type: Missing At Airline
+- Severity: Critical
+- Description: Radar Altimeter expected at Dallas DFW, not found in physical inventory
+- Location: Dallas DFW
+- SLA Remaining: 2h 45m
+- Forecast (7d/30d): 2/8 units
+- Current Stock: 0 units
+
+# ANOMALY DETAILS
+{
+  "part_no": "PN-88231",
+  "description": "Radar Altimeter",
+  "owner": "Partner Airline",
+  "expected_location": "Dallas DFW",
+  "current_location": "Unknown",
+  "network_impact": "AOG - Aircraft on Ground"
+}
+
+# ALIAS PARTS (Same Physical Part, Different Part Numbers)
+Found 2 alias part number(s): PN-88231-A, PN-88231-B
+
+**IMPORTANT: These are the SAME physical part, just different part numbers. Check these locations FIRST.**
+
+### Alias Part: PN-88231-A
+- Type: Excess at OEM / Pool
+- Location: Seattle Warehouse
+- Stock: 3 units
+- Details: {
+  "part_no": "PN-88231-A",
+  "description": "Radar Altimeter",
+  "owner": "OEM Pool",
+  "location": "Seattle Warehouse",
+  "qty": 3,
+  "days_no_movement": 45
+}
+
+### Alias Part: PN-88231-B
+- Type: Misplaced
+- Location: Houston IAH
+- Stock: 1 units
+- Details: {
+  "part_no": "PN-88231-B",
+  "description": "Radar Altimeter",
+  "owner": "Partner Airline",
+  "expected_location": "Dallas DFW",
+  "actual_location": "Houston IAH",
+  "qty": 1,
+  "impact": "Medium",
+  "last_movement": "2026-01-10"
+}
+
+
+
+# ALTERNATIVE PARTS (Different Parts That Can Replace)
+Found 2 alternative part number(s): PN-88232, PN-77845
+
+**NOTE: These are DIFFERENT parts that can replace the primary part. Use as backup options.**
+
+### Alternative Part: PN-88232
+- Type: Excess at OEM / Pool
+- Location: Chicago ORD
+- Stock: 8 units
+- Details: {
+  "part_no": "PN-88232",
+  "description": "Radar Altimeter (Next Gen)",
+  "owner": "OEM Pool",
+  "location": "Chicago ORD",
+  "qty": 8,
+  "days_no_movement": 120
+}
+
+### Alternative Part: PN-77845
+- Type: Excess at OEM / Pool
+- Location: Miami MIA
+- Stock: 5 units
+- Details: {
+  "part_no": "PN-77845",
+  "description": "Radar Altimeter (Rockwell Collins)",
+  "owner": "Partner Airline",
+  "location": "Miami MIA",
+  "qty": 5,
+  "days_no_movement": 90
+}
+
+
+
+---
+
+## INSTRUCTIONS:
+
+You MUST analyze ALL available options including:
+1. **Primary part** (PN-88231) - check anomaly details above
+2. **Alias parts** (2 found) - SAME physical part, different numbers - CHECK THESE FIRST
+3. **Alternative parts** (2 found) - different parts that can replace
+
+### CRITICAL: How to Handle Alias vs Alternative Parts
+
+**ALIAS PARTS** (Priority 1 - Check First):
+- These are the EXACT SAME physical part as PN-88231
+- Just different part numbers in the system (e.g., manufacturer codes, legacy numbers)
+- 100% compatible, no certification needed
+- Should be your FIRST recommendation if available nearby
+- Example: If alias part found 300km away vs primary part 1000km away, recommend alias part
+
+**ALTERNATIVE PARTS** (Priority 2 - Backup Options):
+- These are DIFFERENT physical parts that can functionally replace PN-88231
+- May have compatibility requirements, certification needs, or cost differences
+- Use as backup when primary/alias parts not available or too far
+- Clearly state any trade-offs (cost, certification time, compatibility)
+
+### OUTPUT REQUIREMENTS:
+
+Provide recommendations in this JSON structure (NO markdown, NO code blocks):
+
+{
+  "immediate_actions": [
+    {
+      "action": "string",
+      "reason": "string",
+      "urgency": "Critical|High|Medium",
+      "estimated_time": "string (e.g., '15-30 minutes')",
+      "estimated_cost": "string (e.g., '$100')",
+      "estimated_distance": "string (e.g., '500 meters' or 'N/A')",
+      "sla_impact": "string",
+      "specific_locations": ["location1", "location2"]
+    }
+  ],
+  "primary_recommendation": {
+    "option": "string (clearly state if using alias part, alternative part, or primary part)",
+    "source": "string (location and details)",
+    "part_type": "primary|alias|alternative",
+    "part_no_used": "string (which part number)",
+    "estimated_distance": "string (km or miles)",
+    "estimated_time_to_resolution": "string",
+    "cost_breakdown": {
+      "part_cost": "string",
+      "logistics_cost": "string",
+      "handling_fees": "string",
+      "insurance": "string",
+      "installation_labor": "string",
+      "other_costs": "string",
+      "total_cost": "string"
+    },
+    "estimated_downtime_cost": "string",
+    "total_financial_impact": "string",
+    "sla_feasible": "string",
+    "justification": "string (explain why this option - mention if alias part provides advantage)",
+    "key_advantages": ["advantage1", "advantage2"],
+    "next_steps": [
+      {
+        "step": "string",
+        "estimated_duration": "string",
+        "estimated_cost": "string"
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "rank": 2,
+      "option": "string",
+      "part_type": "primary|alias|alternative",
+      "part_no_used": "string",
+      "source": "string",
+      "estimated_distance": "string",
+      "estimated_time_to_resolution": "string",
+      "cost_breakdown": {},
+      "estimated_downtime_cost": "string",
+      "total_financial_impact": "string",
+      "cost_comparison_to_primary": "string",
+      "distance_comparison_to_primary": "string",
+      "time_comparison_to_primary": "string",
+      "comparison_to_primary": "string",
+      "pros": ["pro1", "pro2"],
+      "cons": ["con1", "con2"],
+      "when_to_use": "string"
+    }
+  ],
+  "physical_search_locations": [
+    {
+      "location": "string",
+      "likelihood": "High|Medium|Low",
+      "estimated_search_time": "string",
+      "estimated_search_cost": "string",
+      "estimated_distance_within_facility": "string",
+      "reason": "string",
+      "priority": 1
+    }
+  ],
+  "feasibility_analysis": {
+    "sla_compliance_assessment": "string",
+    "cost_benefit_analysis": "string",
+    "break_even_analysis": "string",
+    "distance_comparison": "string",
+    "time_comparison": "string",
+    "distance_time_cost_relationship": "string",
+    "roi_analysis": "string",
+    "criticality_factors": ["factor1", "factor2"],
+    "risk_comparison": {
+      "primary_option_risk": "string",
+      "alternative_risks": "string",
+      "financial_risk_factors": ["risk1"],
+      "time_risk_factors": ["risk1"],
+      "distance_risk_factors": ["risk1"]
+    }
+  },
+  "network_insights": {
+    "inventory_imbalance_detected": "string",
+    "carrying_cost_analysis": "string",
+    "opportunity_cost": "string",
+    "recommended_rebalancing": "string",
+    "estimated_rebalancing_cost": "string",
+    "estimated_annual_savings": "string",
+    "preventive_measures": ["measure1"],
+    "root_cause_hypothesis": "string",
+    "long_term_time_savings": "string",
+    "long_term_distance_optimization": "string",
+    "long_term_financial_impact": "string"
+  },
+  "risk_mitigation": {
+    "primary_risks": ["risk1"],
+    "financial_risks": ["risk1"],
+    "potential_cost_overruns": ["overrun1"],
+    "potential_time_delays": ["delay1"],
+    "distance_related_risks": ["risk1"],
+    "backup_plan": "string",
+    "backup_estimated_time": "string",
+    "backup_estimated_cost": "string",
+    "backup_estimated_distance": "string",
+    "backup_total_financial_impact": "string",
+    "escalation_triggers": ["trigger1"],
+    "critical_considerations": ["consideration1"]
+  }
+}
+
+### KEY REMINDERS:
+- Prioritize alias parts if available - they're the SAME part
+- Clearly label which type of part you're recommending (primary/alias/alternative)
+- Include specific time, distance, and cost estimates for ALL options
+- Consider forecast demand (2 units in 7 days, 8 in 30 days)
+- SLA is critical: 2h 45m remaining
+- Return ONLY valid JSON, no markdown formatting

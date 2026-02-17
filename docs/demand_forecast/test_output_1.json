@@ -1,0 +1,40 @@
+{
+  "status": "success",
+  "part_information": {
+    "part_number": "PN-125-5506-A",
+    "description": "Engine Fuel Pump - Digital Control",
+    "ata_chapter": "73",
+    "criticality": "Critical"
+  },
+  "forecast_prediction": {
+    "predicted_date": "2026-02-17",
+    "days_until_demand": 4,
+    "date_range": {
+      "start": "2026-02-16",
+      "end": "2026-02-18"
+    },
+    "demand_quantity": 5,
+    "confidence_score": 79.7,
+    "confidence_level": "MEDIUM"
+  },
+  "current_status": {
+    "rul_hours": 11920.0,
+    "rul_percentage": 85.0,
+    "health_index": 89.0,
+    "failure_probability": 1.45,
+    "stock_available": 0,
+    "stock_status": "Available"
+  },
+  "metadata": {
+    "forecast_date": "2026-02-13 11:43:54",
+    "model_used": "XGBOOST (Hybrid)",
+    "data_points": 624,
+    "processing_time_ms": 27765
+  },
+  "ai_explanation": {
+    "executive_summary": "This forecast indicates that PN-125-5506-A (Engine Fuel Pump - Digital Control) will likely be required within 4 days, with a demand window spanning February 16 to February 18 and a need for 5 units. The health metrics suggest the part is currently in good condition, but the absence of stock poses a critical supply risk. Immediate action is necessary to secure inventory and avoid operational disruptions.\n---",
+    "detailed_analysis": "The forecast predicts demand for this critical engine fuel pump due to consumption trends, operational cycles, and probabilistic wear and tear based on Remaining Useful Life (RUL) and Health Index data. Although the current RUL is 85% and the Health Index is high (89/100), a small failure probability (1.45%) coupled with routine replacement intervals for critical components likely triggered this forecast. Demand confidence is medium (79.7%), indicating a moderately reliable prediction based on historical usage and system monitoring. The absence of stock amplifies urgency, given the part's criticality under ATA Chapter 73 (engine fuel systems).\n---",
+    "action_plan": "**Immediate Procurement Actions (Today - February 13):**  \n- **Contact suppliers today** to confirm availability of PN-125-5506-A and place an expedited order for at least 5 units.  \n- **Verify lead times immediately** to ensure delivery by February 16 at the latest. Prioritize suppliers with proven reliability for urgent orders.  \n**Within 2 Days (By February 15):**  \n- **Establish contingency plans** for sourcing additional units in case of supplier delays (e.g., alternative vendors or inter-airline part swaps).  \n- **Monitor fleet metrics daily** for any signs of accelerated wear or deviations in engine performance related to ATA Chapter 73.  \n**Within 7 Days (By February 20):**  \n- **Review projected demands** for this part across the next quarter and establish a buffer stock in strategic locations to avoid future stockouts.  \n- **Audit current stock levels and replenishment policies** for other critical ATA 73 components to prevent recurring shortages.  \n---",
+    "risk_assessment": "If this forecast is ignored, the lack of available stock for PN-125-5506-A could lead to unplanned engine downtime, delays in scheduled maintenance, and potential operational disruptions for affected aircraft. This part\u2019s criticality means failure to act could result in grounded flights, financial losses, and reputational damage. Additionally, reliance on expedited shipping, if delayed, could compound risks and incur significant costs."
+  }
+}

@@ -1,0 +1,120 @@
+[
+    {
+        "anomaly_id": "ANO-2401",
+        "part_no": "PN-88231",
+        "type": "Missing At Airline",
+        "severity": "Critical",
+        "description": "Radar Altimeter expected at Dallas DFW, not found in physical inventory",
+        "location": "Dallas DFW",
+        "sla_remaining": "2h 45m",
+        "forecast_7_day_qty": 2,
+        "forecast_30_day_qty": 8,
+        "current_stock_available": 0,
+        "alternative_parts": [
+            "PN-88232",
+            "PN-77845"
+        ],
+        "alias_parts": [
+            "PN-88231-A",
+            "PN-88231-B"
+        ],
+        "anomaly_details": {
+            "part_no": "PN-88231",
+            "description": "Radar Altimeter",
+            "owner": "Partner Airline",
+            "expected_location": "Dallas DFW",
+            "current_location": "Unknown",
+            "network_impact": "AOG - Aircraft on Ground"
+        },
+        "alternative_parts_data": [
+            {
+                "part_no": "PN-88232",
+                "type": "Excess at OEM / Pool",
+                "severity": "Low",
+                "description": "Radar Altimeter (Next Generation Model)",
+                "location": "Chicago ORD",
+                "sla_remaining": "N/A",
+                "forecast_7_day_qty": 0,
+                "forecast_30_day_qty": 1,
+                "current_stock_available": 8,
+                "alternative_parts": [],
+                "alias_parts": [],
+                "details": {
+                    "part_no": "PN-88232",
+                    "description": "Radar Altimeter (Next Gen)",
+                    "owner": "OEM Pool",
+                    "location": "Chicago ORD",
+                    "qty": 8,
+                    "days_no_movement": 120
+                }
+            },
+            {
+                "part_no": "PN-77845",
+                "type": "Excess at OEM / Pool",
+                "severity": "Low",
+                "description": "Radar Altimeter (Different Manufacturer - Rockwell Collins)",
+                "location": "Miami MIA",
+                "sla_remaining": "N/A",
+                "forecast_7_day_qty": 0,
+                "forecast_30_day_qty": 0,
+                "current_stock_available": 5,
+                "alternative_parts": [],
+                "alias_parts": [],
+                "details": {
+                    "part_no": "PN-77845",
+                    "description": "Radar Altimeter (Rockwell Collins)",
+                    "owner": "Partner Airline",
+                    "location": "Miami MIA",
+                    "qty": 5,
+                    "days_no_movement": 90
+                }
+            }
+        ],
+        "alias_parts_data": [
+            {
+                "part_no": "PN-88231-A",
+                "type": "Excess at OEM / Pool",
+                "severity": "Low",
+                "description": "Radar Altimeter (Alternate Manufacturer Code)",
+                "location": "Seattle Warehouse",
+                "sla_remaining": "N/A",
+                "forecast_7_day_qty": 0,
+                "forecast_30_day_qty": 0,
+                "current_stock_available": 3,
+                "alternative_parts": [],
+                "alias_parts": [],
+                "details": {
+                    "part_no": "PN-88231-A",
+                    "description": "Radar Altimeter",
+                    "owner": "OEM Pool",
+                    "location": "Seattle Warehouse",
+                    "qty": 3,
+                    "days_no_movement": 45
+                }
+            },
+            {
+                "part_no": "PN-88231-B",
+                "type": "Misplaced",
+                "severity": "Medium",
+                "description": "Radar Altimeter (Legacy Part Number)",
+                "location": "Houston IAH",
+                "sla_remaining": "N/A",
+                "forecast_7_day_qty": 0,
+                "forecast_30_day_qty": 0,
+                "current_stock_available": 1,
+                "alternative_parts": [],
+                "alias_parts": [],
+                "details": {
+                    "part_no": "PN-88231-B",
+                    "description": "Radar Altimeter",
+                    "owner": "Partner Airline",
+                    "expected_location": "Dallas DFW",
+                    "actual_location": "Houston IAH",
+                    "qty": 1,
+                    "impact": "Medium",
+                    "last_movement": "2026-01-10"
+                }
+            }
+        ]
+    }
+]

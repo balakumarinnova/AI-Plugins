@@ -1,0 +1,34 @@
+{
+  "status": "success",
+  "part_information": {
+    "part_number": "PN-125-5506-A",
+    "description": "Engine Fuel Pump - Digital Control",
+    "ata_chapter": "73",
+    "criticality": "Critical"
+  },
+  "forecast_prediction": {
+    "predicted_date": "2026-02-15",
+    "days_until_demand": 2,
+    "date_range": {
+      "start": "2026-02-14",
+      "end": "2026-02-16"
+    },
+    "demand_quantity": 5,
+    "confidence_score": 79.7,
+    "confidence_level": "MEDIUM"
+  },
+  "current_status": {
+    "rul_hours": 11920.0,
+    "rul_percentage": 85.0,
+    "health_index": 89.0,
+    "failure_probability": 1.45,
+    "stock_available": 0,
+    "stock_status": "Available"
+  },
+  "metadata": {
+    "forecast_date": "2026-02-13 11:44:07",
+    "model_used": "XGBOOST (Hybrid)",
+    "data_points": 624,
+    "processing_time_ms": 314
+  }
+}

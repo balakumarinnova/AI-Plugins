@@ -1,0 +1,40 @@
+COLUMNS USED FOR ML MODEL TRAINING/FINE-TUNING
+================================================
+
+TARGET VARIABLE (What the model predicts):
+- Expected Consumption
+
+REQUIRED COLUMNS FROM MASTER DATA CSV:
+
+1. Part Number (OEM)
+2. Serial Number
+3. Last Update (Timestamp)
+4. Last Overhaul Date
+5. Next Maintenance Due
+6. Part Criticality
+7. Maintenance Type (A/C/AOG)
+8. Severity Badge
+9. RUL
+10. Health Index
+11. Failure Probability
+12. Anomaly Score
+13. Cost (USD)
+14. Data Quality Score
+15. Quantity
+16. Cycles Remaining
+17. MTBF Hours
+18. Min Stock
+19. Max Stock
+20. Reorder Point
+21. Reorder Quantity
+22. Stock Status
+23. Ownership Type
+24. Maintenance Type
+25. Condition
+26. ATA Chapter
+27. Site
+
+Total: 27 columns (26 features + 1 target)
+
+Note: All 85 columns from master data CSV are required in the file,
+but only these 27 are actively used for training.

@@ -1,0 +1,6 @@
+{
+  "status": "error",
+  "error": "No historical data found for part number: INVALID-PART-123",
+  "part_number": "INVALID-PART-123",
+  "serial_number": null
+}

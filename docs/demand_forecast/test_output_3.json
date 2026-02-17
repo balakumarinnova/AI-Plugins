@@ -1,0 +1,40 @@
+{
+  "status": "success",
+  "part_information": {
+    "part_number": "PN-125-5506-A",
+    "description": "Engine Fuel Pump - Digital Control",
+    "ata_chapter": "73",
+    "criticality": "Critical"
+  },
+  "forecast_prediction": {
+    "predicted_date": "2028-02-13",
+    "days_until_demand": 730,
+    "date_range": {
+      "start": "2028-02-06",
+      "end": "2028-02-20"
+    },
+    "demand_quantity": 5,
+    "confidence_score": 83.7,
+    "confidence_level": "HIGH"
+  },
+  "current_status": {
+    "rul_hours": 13935.0,
+    "rul_percentage": 100.0,
+    "health_index": 100.0,
+    "failure_probability": 0.05,
+    "stock_available": 1,
+    "stock_status": "Available"
+  },
+  "metadata": {
+    "forecast_date": "2026-02-13 11:44:08",
+    "model_used": "XGBOOST (Hybrid)",
+    "data_points": 156,
+    "processing_time_ms": 7194
+  },
+  "ai_explanation": {
+    "executive_summary": "The forecast predicts a demand for five units of the Engine Fuel Pump (PN-125-5506-A) in approximately two years (2028-02-13), with high confidence (83.7%). While the part currently has no immediate failure risk, proactive procurement is essential due to its critical role in engine fuel control and the limited stock available.",
+    "detailed_analysis": "This part is forecasted to be needed in 730 days primarily due to predicted wear and consumption patterns, despite the current Remaining Useful Life (RUL) and Health Index showing no immediate concerns. The forecast is likely based on historical usage, operational trends for engine systems under ATA Chapter 73, and probabilistic modeling of degradation over time. The low failure probability (0.05%) suggests the part is functioning optimally now, but its criticality means any unexpected delays in procurement or replenishment could jeopardize operations. With only one unit in stock, the need for additional inventory has been identified well in advance.",
+    "action_plan": "- **Within 30 Days (by 2026-03-14):**\n   - Assess supplier lead times for manufacturing/delivery of PN-125-5506-A.\n   - Confirm the availability of the part with approved suppliers or OEMs.\n   - Initiate purchase requisition for at least 4 additional units to meet the forecasted demand and maintain a buffer stock of 1 unit for emergencies. Total recommended procurement: 5 units.\n   - Verify current storage conditions and ensure proper handling to maintain the integrity of the existing stock.\n- **By Q2 2026 (by June 2026):**\n   - Finalize agreements with suppliers to lock in pricing and delivery schedules.\n   - Monitor the health of installed units quarterly to detect early signs of wear or accelerated degradation.\n- **Ongoing (Every 6 months):**\n   - Review updated demand forecasts and operational utilization to confirm accuracy or adjust procurement plans.\n   - Conduct physical inspections of the currently available stock to ensure readiness for immediate use.",
+    "risk_assessment": "Failure to act on this forecast risks significant operational disruptions, as the Engine Fuel Pump is a critical component under ATA Chapter 73. If the part is unavailable when needed, aircraft engines may face unplanned downtime, regulatory compliance issues, and financial losses due to grounded flights. Additionally, the lead time for this part could be lengthy, exacerbating delays if procurement is deferred. Proactive inventory management is essential to mitigate these risks."
+  }
+}
